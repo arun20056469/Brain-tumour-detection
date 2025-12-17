@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Brain Tumor Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🧠 Brain Tumor Detection System</h1>
+            <p>AI-Powered Classification & Segmentation</p>
+        </header>
+
+        <!-- Upload Section -->
+        <div class="upload-section">
+            <div class="upload-box" id="uploadBox">
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                </svg>
+                <h3>Upload MRI Scan</h3>
+                <p>Click to browse or drag and drop</p>
+                <input type="file" id="fileInput" accept="image/*" hidden>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing MRI scan...</p>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results" id="results" style="display: none;">
+            <!-- Classification Results -->
+            <div class="card">
+                <h2>📊 Classification Results</h2>
+                <div class="prediction-box">
+                    <div class="predicted-class" id="predictedClass"></div>
+                    <div class="confidence" id="confidence"></div>
+                </div>
+                <div class="probabilities" id="probabilities"></div>
+            </div>
+
+            <!-- Segmentation Results -->
+            <div class="card">
+                <h2>🎯 Segmentation Results</h2>
+                <div class="tumor-info" id="tumorInfo"></div>
+            </div>
+
+            <!-- Image Visualizations -->
+            <div class="card full-width">
+                <h2>🖼️ Visual Analysis</h2>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <h3>Original MRI</h3>
+                        <img id="originalImg" src="" alt="Original">
+                    </div>
+                    <div class="image-item">
+                        <h3>Segmentation Mask</h3>
+                        <img id="maskImg" src="" alt="Mask">
+                    </div>
+                    <div class="image-item">
+                        <h3>Overlay</h3>
+                        <img id="overlayImg" src="" alt="Overlay">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Metrics -->
+        <div class="metrics-section" id="metricsSection">
+            <button class="btn-secondary" id="showMetrics">📈 View Model Performance</button>
+            <div class="metrics-card" id="metricsCard" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
